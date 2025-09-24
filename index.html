@@ -4,8 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parcial - Taller de Analisis</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    Hola
+    <div class="dni-container">
+        <h1 class="titulo">DNI Argentino</h1>
+        <form action="" class="formulario">
+            <div class="datos-container">
+                <h3>Datos Personales</h3>
+                <label for="">Nombre</label>
+                <input type="text">
+                <label for="">Apellido</label>
+                <input type="text">
+                <label for="">Sexo</label>
+                <select name="sexo" id="sexo-lista">
+                    <option value="M">Masculino</option>
+                    <option value="F">Femenino</option>
+                    <option value="X">X</option>
+                </select>
+                <label for="">Numero de DNI</label>
+                <input type="number">
+                <label for="">Ejemplar</label>
+                <input type="text">
+                <label for="">Fecha de nacimiento</label>
+                <input type="date">
+                <label for="">Lugar de nacimiento</label>
+                <select name="lugarNacimiento" id="nacimiento"></select>
+                <label for="">Foto del titular</label>
+                <input type="file">
+                <label for="">Foto de la firma</label>
+                <input type="file">
+                <h3>Datos de emisión</h3>
+                <label for="">Fecha de emisión</label>
+                <input type="date" id="fecha-emision">
+            </div>
+            <input type="submit" value="Visualizar" class="boton-enviar">
+        </form>
+    </div>
 </body>
 </html>
+<!-- 
+
+Datos de Emisión
+Fecha de Emisión: 10/02/2020
+
+Fecha de Vencimiento: 10/02/2030
+
+Número de Trámite: 1234 5678 9012
+
+Identificación
+Foto del titular del DNI
+Firma:
+
+Firma del titular
+Documento Nacional de Identidad - República Argentina -->

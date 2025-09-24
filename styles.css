@@ -1,0 +1,46 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.dni-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  .titulo {
+    text-align: center;
+  }
+
+  .formulario {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+
+    .datos-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* dos columnas iguales */
+      gap: 1rem; /* espacio entre filas y columnas */
+      align-items: center;
+
+      h3 {
+        grid-column: 1 / -1; /* hace que el título ocupe todo el ancho */
+      }
+    }
+
+    .boton-enviar {
+      padding: 10px;
+      cursor: pointer;
+    }
+  }
+}
