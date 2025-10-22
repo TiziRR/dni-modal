@@ -1,3 +1,28 @@
+import { Database } from "sqlite3";
+import { validarNombreApellido, validarDni, validarEjemplar } from './utils/validaciones.js'
+import { fetchProvincias } from './hooks/fetchProvincias.js'
+
+const conexion = new Database('./db/dnis.db', (err) => {
+  if (err) {
+    console.error(err.message);
+  }
+  console.log('Conexión a la base de datos establecida.');
+  }
+)
+
+conexion.run(
+  'INSERT INTO dni_usuario (numero, nombre) VALUES (?, ?)',
+  [X, X],
+  function (err) {
+    if (err) {
+      return console.error(err.message);
+    }
+    console.log(`Se ha insertado el usuario con ID: ${this.lastID}`);
+  }
+);
+
+
+
 const formulario = document.querySelector(".formulario");
 const dniContainer = document.getElementById("dni-container");
 
@@ -5,24 +30,6 @@ function cerrarModal() {
   const modal = document.getElementById("modal");
   modal.classList.replace("aparece", "escondido");
   dniContainer.classList.remove("blur");
-}
-
-function validarNombreApellido(t) {
-  const nombreLimpio = t.trim().replace(/\s+/g, " ").normalize("NFC");
-  const regex = /^[\p{L}\p{M}]+(?:[ '\-][\p{L}\p{M}]+)*$/u;
-  return regex.test(nombreLimpio);
-}
-
-function validarDni(dni) {
-  const dniLimpio = dni.trim().replace(/\s+/g, "");
-  const regex = /^[0-9]{7,8}$/;
-  return regex.test(dniLimpio);
-}
-
-function validarEjemplar(ejemplar) {
-  const ejemplarLimpio = ejemplar.trim().replace(/\s+/g, "");
-  const regex = /^[a-zA-Z]{1}$/;
-  return regex.test(ejemplarLimpio);
 }
 
 formulario.addEventListener("submit", (event) => {
@@ -98,30 +105,3 @@ window.addEventListener("load", (e) => {
   fetchProvincias();
 });
 
-
-async function fetchProvincias() {
-  try {
-    await fetch("https://apis.datos.gob.ar/georef/api/provincias")
-      .then((res) => res.json())
-      .then((data) => {
-
-        const selectProvincias = document.getElementById("lugar-nacimiento");
-
-        const defaultOption = document.createElement("option");
-        defaultOption.value = "";
-        defaultOption.textContent = "Seleccione una provincia";
-        selectProvincias.appendChild(defaultOption);
-
-        data.provincias.forEach((prov) => {
-          const option = document.createElement("option");
-          option.value = prov.nombre;
-          option.textContent = prov.nombre;
-          selectProvincias.appendChild(option);
-        });
-
-      });
-
-  } catch (error) {
-    console.error("Error fetching data:", error);
-  }
-}
